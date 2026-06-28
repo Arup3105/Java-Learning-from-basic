@@ -6,8 +6,8 @@ public class Person {
     private int salary;
     Person(String name, int age, int salary){
         this.name = name;
-        this.age = age;
-        this.salary = salary;
+        setAge(age);
+        setSalary(salary);
     }
     public String getName(){
         return name;
@@ -19,10 +19,17 @@ public class Person {
         return salary;
     }
     public void setAge(int age){
-        if(age>=18 & age<=60){
+        if(age>=18 && age<=60){
             this.age = age;
         }else{
             System.out.println("The age is incorrect");
+        }
+    }
+    public void setSalary(int salary){
+        if(salary>0){
+            this.salary = salary;
+        }else{
+            System.out.println("Salary must be positive");
         }
     }
     public void displayInfo(){
