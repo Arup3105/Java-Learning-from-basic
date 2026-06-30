@@ -1,0 +1,14 @@
+S — Single Responsibility Principle (SRP)
+A class should have only ONE reason to change.
+
+O — Open/Closed Principle (OCP)
+Open for extension, closed for modification.
+
+L — Liskov Substitution Principle (LSP)
+Child classes should be replaceable for their parent without breaking the program.
+
+I — Interface Segregation Principle (ISP)
+Don't force a class to implement methods it doesn't need.
+
+D — Dependency Inversion Principle (DIP)
+Depend on abstractions, not concrete classes.
