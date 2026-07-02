@@ -1,0 +1,74 @@
+Factory Pattern
+
+Let a factory class decide which object to create instead of using new directly.
+Real world examples — payment gateways, notification systems, database drivers. You don't care how the object is created, just what it does.
+
+// ❌ Bad — client code decides which class to instantiate
+class Main {
+    public static void main(String[] args) {
+        String type = "email";
+
+        if (type.equals("email")) {
+            EmailNotification n = new EmailNotification();
+            n.send();
+        } else if (type.equals("sms")) {
+            SMSNotification n = new SMSNotification();
+            n.send();
+        }
+        // adding WhatsApp? modify main ❌ — violates OCP!
+    }
+}
+
+solution
+
+
+// Step 1 — common interface
+interface Notification {
+    void send();
+}
+
+// Step 2 — concrete classes
+class EmailNotification implements Notification {
+    public void send() {
+        System.out.println("Sending Email!");
+    }
+}
+
+class SMSNotification implements Notification {
+    public void send() {
+        System.out.println("Sending SMS!");
+    }
+}
+
+class WhatsAppNotification implements Notification {
+    public void send() {
+        System.out.println("Sending WhatsApp message!");
+    }
+}
+
+// Step 3 — the Factory
+class NotificationFactory {
+    public static Notification createNotification(String type) {
+        if (type.equals("email")) {
+            return new EmailNotification();
+        } else if (type.equals("sms")) {
+            return new SMSNotification();
+        } else if (type.equals("whatsapp")) {
+            return new WhatsAppNotification();
+        }
+        throw new IllegalArgumentException("Unknown type: " + type);
+    }
+}
+
+// Step 4 — clean main
+class Main {
+    public static void main(String[] args) {
+        Notification n1 = NotificationFactory.createNotification("email");
+        Notification n2 = NotificationFactory.createNotification("sms");
+        Notification n3 = NotificationFactory.createNotification("whatsapp");
+
+        n1.send();
+        n2.send();
+        n3.send();
+    }
+}

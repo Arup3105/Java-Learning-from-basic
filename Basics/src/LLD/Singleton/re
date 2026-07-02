@@ -1,0 +1,36 @@
+Singleton Pattern
+
+Ensure only ONE instance of a class exists throughout the application.
+
+Real world examples — Database connection, Logger, Config manager. You never want two database connections running simultaneously.
+
+class DatabaseConnection {
+    // Step 1 — static instance of itself
+    private static DatabaseConnection instance;
+
+    private String url;
+
+    // Step 2 — private constructor, nobody can do new DatabaseConnection()
+    private DatabaseConnection() {
+        this.url = "jdbc:mysql://localhost:3306/mydb";
+        System.out.println("Database connected!");
+    }
+
+    // Step 3 — public method to get the single instance
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();  // created only once!
+        }
+        return instance;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+}
+
+Key points:
+
+private constructor — prevents new from outside
+static instance — belongs to class, not object
+getInstance() — always returns the same instance
