@@ -1,0 +1,79 @@
+Builder Pattern
+
+Used when an object has too many fields and you want to construct it step by step.
+
+class Person {
+    // Fields
+    private String name;
+    private int age;
+    private String city;
+    private String email;
+    private String phone;
+
+    // Private constructor — only Builder can create Person
+    private Person(Builder builder) {
+        this.name = builder.name;
+        this.age = builder.age;
+        this.city = builder.city;
+        this.email = builder.email;
+        this.phone = builder.phone;
+    }
+
+    public void displayInfo() {
+        System.out.println("Name: " + name + " | Age: " + age +
+                " | City: " + city + " | Email: " + email +
+                " | Phone: " + phone);
+    }
+
+    // Static nested Builder class
+    static class Builder {
+        private String name;
+        private int age;
+        private String city;
+        private String email;
+        private String phone;
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;  // returns Builder so you can chain!
+        }
+
+        public Builder age(int age) {
+            this.age = age;
+            return this;
+        }
+
+        public Builder city(String city) {
+            this.city = city;
+            return this;
+        }
+
+        public Builder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        public Builder phone(String phone) {
+            this.phone = phone;
+            return this;
+        }
+
+        public Person build() {
+            return new Person(this);  // creates the Person!
+        }
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Person p = new Person.Builder()
+                .name("Arup")
+                .age(24)
+                .city("Kolkata")
+                .email("arup@email.com")
+                .phone("9876543210")
+                .build();
+
+        p.displayInfo();
+    }
+}

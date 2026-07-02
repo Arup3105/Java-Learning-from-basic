@@ -36,7 +36,7 @@ public static Vehicle createVehicle(String type) throws IllegalAccessException {
     } else if (type.equals("truck")) {
         return new Truck();
     }
-    throw new IllegalAccessException("unknown Type: "+type);
+    throw new IllegalArgumentException("unknown Type: "+type);
 }
 }
 
