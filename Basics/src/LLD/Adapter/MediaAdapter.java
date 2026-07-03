@@ -20,8 +20,7 @@ public class MediaAdapter implements MediaPlayer{
     @Override
     public void play(String fileType, String filename){
         if(fileType.equals("mp3")){
-            OldAudioPlayer o1= new OldAudioPlayer();
-            o1.playMp3(filename);
+            oldAudioPlayer.playMp3(filename);
         }else if(fileType.equals("mp4") || fileType.equals("vlc")){
             System.out.println("Playing " + fileType + ": " + filename);
         }else{
