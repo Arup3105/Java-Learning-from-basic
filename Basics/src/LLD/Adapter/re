@@ -1,0 +1,45 @@
+Adapter Pattern
+
+Makes two incompatible interfaces work together.
+Real world example — your laptop charger is an adapter. The wall socket and your laptop have incompatible interfaces — the adapter bridges them.\
+
+// Old payment system — can't change this (legacy code/third party)
+class OldPaymentSystem {
+    public void makePayment(int amount) {
+        System.out.println("Payment of Rs." + amount + " made via old system");
+    }
+}
+
+// Your app expects this interface
+interface NewPaymentSystem {
+    void processPayment(double amount);
+}
+
+// ❌ These two can't work together directly!
+
+
+fix
+
+// Adapter bridges the gap
+class PaymentAdapter implements NewPaymentSystem {
+    private OldPaymentSystem oldPaymentSystem;
+
+    PaymentAdapter(OldPaymentSystem oldPaymentSystem) {
+        this.oldPaymentSystem = oldPaymentSystem;
+    }
+
+    @Override
+    public void processPayment(double amount) {
+        int convertedAmount = (int) amount;  // convert double to int
+        oldPaymentSystem.makePayment(convertedAmount);  // delegates to old system
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        OldPaymentSystem oldSystem = new OldPaymentSystem();
+        NewPaymentSystem adapter = new PaymentAdapter(oldSystem);
+
+        adapter.processPayment(1500.00);  // works seamlessly!
+    }
+}
